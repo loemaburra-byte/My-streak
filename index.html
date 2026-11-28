@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6d5bd0">
+<title>MY STREAK</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--ink:#28243a;--muted:#77738a;--purple:#6d5bd0;--lav:#eeeaff;--green:#21865a;--gold:#c58a28;--paper:#faf9ff;--line:#e9e6f2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#6d5bd0,#9586e8);color:white;padding:25px 18px 20px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:26px;letter-spacing:1.5px}header p{margin:5px 0 0;opacity:.9;font-size:13px}
+main{max-width:680px;margin:auto;padding:15px 14px 90px}.tabs{display:flex;gap:7px;overflow:auto;margin:14px 0}.tabs button{white-space:nowrap;border:0;border-radius:30px;padding:10px 14px;background:#efedf7;color:var(--ink);font-weight:650}.tabs button.active{background:var(--purple);color:white}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 16px #34246a0a}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:0 0 5px}.muted{color:var(--muted);font-size:13px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.metric{font-size:27px;font-weight:800}.pill{font-size:11px;border-radius:20px;padding:5px 9px;background:var(--lav);color:var(--purple);font-weight:700}
+button,.btn{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;background:var(--purple);color:white;font-weight:700;font-size:14px}.secondary{background:#f0eef8;color:var(--ink)}.green{background:#e8f5ee;color:var(--green)}.gold{background:#fff4df;color:#8b5b10}
+.progress{height:9px;background:#eeedf3;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--purple);width:0}
+.exercise{display:grid;grid-template-columns:58px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.exercise:first-of-type{border-top:0}.emoji{width:54px;height:54px;border-radius:14px;background:#f0edff;display:grid;place-items:center;font-size:25px}
+input,select{padding:10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit;max-width:100%}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.day{background:#f5f3fa;border-radius:9px;min-height:47px;padding:5px 2px;font-size:12px}.day .marks{display:flex;justify-content:center;gap:3px;margin-top:5px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.w{background:var(--green)}.f{background:var(--gold)}
+.hidden{display:none!important}.timer{font-size:35px;font-weight:850;text-align:center;letter-spacing:1px;margin:12px 0}.notice{background:#fff7e7;border:1px solid #f2dfb6;padding:11px;border-radius:12px;color:#76551d;font-size:12px;line-height:1.5}
+.check{accent-color:var(--green);width:18px;height:18px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px}
+footer button{flex:1;max-width:210px}
+.small{font-size:12px}.badge{display:inline-block;background:#fff3d8;color:#85580c;border-radius:12px;padding:8px 10px;margin:4px;font-size:12px;font-weight:700}
+</style>
+</head>
+<body>
+<header><h1>MY STREAK</h1><p>Your pace. Your progress. One day at a time.</p></header>
+<main>
+<div class="tabs">
+<button class="active" data-tab="home">Home</button><button data-tab="workout">Workout</button><button data-tab="fasting">Fasting</button><button data-tab="calendar">Calendar</button><button data-tab="rewards">Rewards</button>
+</div>
+<section id="home">
+<div class="card">
+<div class="row"><div><div class="muted">YOUR CURRENT CHALLENGE</div><h2>Level 1 · Standing foundation</h2></div><span class="pill">30 DAYS</span></div>
+<div class="row"><div><div class="metric" id="levelCount">0/30</div><div class="muted">Workout days completed</div></div><div style="text-align:right"><div class="metric" id="fastCount">0</div><div class="muted">Fasting goals met</div></div></div>
+<div class="progress" style="margin-top:12px"><span id="levelBar"></span></div>
+</div>
+<div class="card"><h2>Today's check-in</h2><div class="row"><span>Workout routine</span><span id="todayWorkout" class="pill">Not completed</span></div><div class="row" style="margin-top:12px"><span>Fasting goal</span><span id="todayFast" class="pill">Not completed</span></div><p class="muted small">Workout and fasting streaks are tracked independently. Your workout can be done at any time of day.</p></div>
+<div class="card"><h2>Quick actions</h2><div class="row"><button onclick="showTab('workout')">Start workout</button><button class="secondary" onclick="showTab('fasting')">Fasting tracker</button></div></div>
+</section>
+<section id="workout" class="hidden">
+<div class="card"><div class="row"><h2>Level 1 · Standing foundation</h2><span class="pill">DAY <span id="workoutDay">1</span>/30</span></div><p class="muted">Three rounds · 10 minutes of active movement, excluding rest.</p>
+<div id="rounds"></div>
+<div class="notice">Move at a comfortable pace, keep your movements controlled, and pause whenever you need. Stop if you feel pain, dizzy or unwell.</div>
+<div class="row" style="margin-top:14px"><button class="secondary" onclick="resetWorkout()">Reset session</button><button id="finishWorkout" onclick="completeWorkout()">Mark workout complete</button></div>
+<p class="muted small" id="workoutMsg">Tick each exercise after completing all three rounds. The demo instructions are available under each movement.</p>
+</div>
+<div class="card"><h2>Exercise demonstrations</h2>
+<div class="exercise"><div class="emoji">🚶🏽</div><div><h3>Standing marches</h3><div class="muted">1 minute per round · 3 minutes total</div><details><summary>How to do it</summary><p>Stand tall, march in place, lift one knee at a time, and swing your arms naturally. Keep your steps gentle and controlled.</p><p><b>Tip:</b> Keep your torso upright and land softly.</p></details></div><span class="pill">01:00</span></div>
+<div class="exercise"><div class="emoji">🙆🏽‍♀️</div><div><h3>Knee to opposite elbow</h3><div class="muted">1 minute per round · 3 minutes total</div><details><summary>How to do it</summary><p>Stand tall. Bring your right knee up as you gently bring your left elbow toward it. Return to standing and alternate sides.</p><p><b>Tip:</b> Rotate comfortably; don't pull your neck forward.</p></details></div><span class="pill">01:00</span></div>
+<div class="exercise"><div class="emoji">↔️</div><div><h3>Standing side crunches</h3><div class="muted">1 minute 20 seconds per round · 4 minutes total</div><details><summary>How to do it</summary><p>Stand with feet about hip-width apart. Slide one hand down the outside of that thigh while gently bringing the same-side knee upward. Alternate sides.</p><p><b>Tip:</b> Bend sideways without leaning forward or forcing your range.</p></details></div><span class="pill">01:20</span></div>
+</div>
+</section>
+<section id="fasting" class="hidden">
+<div class="card"><h2>Fasting tracker</h2><p class="muted">Choose a schedule to calculate your fasting and eating windows.</p>
+<label class="small" for="schedule">Fasting schedule</label><br><select id="schedule" onchange="scheduleChanged()"><option>16:8</option><option>17:7</option><option>18:6</option><option>19:5</option><option>20:4</option><option>21:3</option><option>22:2</option><option>23:1</option></select>
+<div class="notice" style="margin-top:12px">Long fasting windows, especially 20:4 to 23:1, can make it difficult to get enough food and nutrients and are not recommended as challenge targets. Consider discussing fasting with a healthcare professional. Stop if you feel unwell. Fasting may not be appropriate for some people, including those who are pregnant, have a history of eating disorders, or have certain medical conditions or medications.</div>
+<div style="margin-top:14px"><label class="small">When did your fast start?</label><br><input type="datetime-local" id="fastStart"></div>
+<div class="row" style="margin-top:12px"><button onclick="startFast()">Start / save fast</button><button class="secondary" onclick="endFast()">End fast</button></div>
+<div class="timer" id="fastTimer">00:00:00</div><div class="muted" style="text-align:center" id="fastStatus">No active fast</div>
+<div class="row" style="margin-top:14px"><div><div class="muted">Fasting target</div><b id="fastTarget">16 hours</b></div><div style="text-align:right"><div class="muted">Eating window</div><b id="eatWindow">8 hours</b></div></div>
+<div class="row" style="margin-top:14px"><div><label class="small">Eating window begins</label><br><input type="time" id="eatStart"></div><div><label class="small">Eating window ends</label><br><input type="time" id="eatEnd"></div></div>
+<button class="secondary" style="margin-top:10px" onclick="saveEatingWindow()">Save eating window</button>
+<p class="muted small" id="eatingSummary"></p>
+</div>
+<div class="card"><h2>Fasting history</h2><div id="fastHistory" class="muted">No completed fasts yet.</div></div>
+</section>
+<section id="calendar" class="hidden">
+<div class="card"><div class="row"><h2>Achievement calendar</h2><input type="month" id="monthPicker"></div><div class="row muted small" style="margin:10px 0"><span><i class="dot w"></i> Workout</span><span><i class="dot f"></i> Fasting goal</span></div><div class="calendar" id="calendarGrid"></div><p class="muted small">A green dot marks a completed workout. A gold dot marks a fasting goal met. Both can appear on the same date.</p></div>
+<div class="card"><h2>Independent streaks</h2><div class="row"><span>Workout current streak</span><b id="workoutStreak">0 days</b></div><div class="row" style="margin-top:8px"><span>Fasting current streak</span><b id="fastStreak">0 days</b></div></div>
+</section>
+<section id="rewards" class="hidden"><div class="card"><h2>Your achievement collection</h2><p class="muted">Earn rewards separately in each programme.</p><div id="badges"></div></div></section>
+</main>
+<footer><button class="secondary" onclick="showTab('home')">Home</button><button onclick="showTab('workout')">Workout</button><button class="secondary" onclick="showTab('fasting')">Fasting</button></footer>
+<script>
+const KEY='myStreakV1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"workouts":[],"fasts":[],"activeFast":null,"eatingStart":"","eatingEnd":""}');
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function today(){return new Date().toISOString().slice(0,10)}
+function showTab(t){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(t).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='calendar')renderCalendar()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+const exercises=[['Standing marches','01:00'],['Knee to opposite elbow','01:00'],['Standing side crunches','01:20']];
+function buildRounds(){let h='';for(let r=1;r<=3;r++){h+=`<div style="margin:12px 0"><b>Round ${r}</b>`;exercises.forEach((e,i)=>h+=`<label class="exercise"><input class="check roundcheck" type="checkbox" data-round="${r}" data-ex="${i}"><span><b>${e[0]}</b><div class="muted">${e[1]}</div></span><span class="pill">R${r}</span></label>`);h+='</div>'}document.getElementById('rounds').innerHTML=h}
+function resetWorkout(){document.querySelectorAll('.roundcheck').forEach(x=>x.checked=false);document.getElementById('workoutMsg').textContent='Session reset. Take your time.'}
+function completeWorkout(){let checks=[...document.querySelectorAll('.roundcheck')];if(!checks.every(x=>x.checked)){alert('Complete all 9 exercise checkboxes (3 exercises × 3 rounds) first.');return}if(!data.workouts.includes(today()))data.workouts.push(today());save();document.getElementById('workoutMsg').textContent='Workout recorded for today. Well done!';}
+function scheduleChanged(){let n=+document.getElementById('schedule').value.split(':')[0];document.getElementById('fastTarget').textContent=n+' hours';document.getElementById('eatWindow').textContent=(24-n)+' hours'}
+function startFast(){let v=document.getElementById('fastStart').value;if(!v){alert('Choose the date and time your fast started.');return}data.activeFast={start:new Date(v).toISOString(),schedule:document.getElementById('schedule').value};save()}
+function endFast(){if(!data.activeFast){alert('There is no active fast.');return}let hrs=(Date.now()-new Date(data.activeFast.start).getTime())/36e5;let goal=+data.activeFast.schedule.split(':')[0];let date=today();data.fasts.push({date,hrs:+hrs.toFixed(2),goal,schedule:data.activeFast.schedule,met:hrs>=goal});data.activeFast=null;save();document.getElementById('fastStatus').textContent='Fast ended and saved.'}
+function saveEatingWindow(){data.eatingStart=document.getElementById('eatStart').value;data.eatingEnd=document.getElementById('eatEnd').value;save();document.getElementById('eatingSummary').textContent=data.eatingStart&&data.eatingEnd?`Your planned eating window: ${data.eatingStart}–${data.eatingEnd}`:''}
+function streak(arr){let s=new Set(arr),d=new Date(),n=0;while(s.has(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-1)}return n}
+function renderCalendar(){let inp=document.getElementById('monthPicker');if(!inp.value)inp.value=today().slice(0,7);let [y,m]=inp.value.split('-').map(Number),first=new Date(y,m-1,1).getDay(),days=new Date(y,m,0).getDate(),h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="muted small">${x}</div>`).join('');for(let i=0;i<first;i++)h+='<div></div>';for(let d=1;d<=days;d++){let key=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,w=data.workouts.includes(key),f=data.fasts.some(x=>x.date===key&&x.met);h+=`<div class="day">${d}<div class="marks">${w?'<i class="dot w"></i>':''}${f?'<i class="dot f"></i>':''}</div></div>`}document.getElementById('calendarGrid').innerHTML=h;document.getElementById('workoutStreak').textContent=streak(data.workouts)+' days';document.getElementById('fastStreak').textContent=streak(data.fasts.filter(x=>x.met).map(x=>x.date))+' days'}
+function renderBadges(){let levels=[7,14,21,30],h='';[['Workout',data.workouts],['Fasting',data.fasts.filter(x=>x.met).map(x=>x.date)]].forEach(([name,arr])=>{h+=`<h3>${name}</h3>`;levels.forEach(n=>{let earned=longest(arr)>=n;h+=`<span class="badge" style="opacity:${earned?1:.35}">${earned?'🏅':'🔒'} ${n}-day ${name} streak</span>`})});document.getElementById('badges').innerHTML=h}
+function longest(arr){let s=[...new Set(arr)].sort(),best=0,cur=0,prev=null;s.forEach(x=>{let d=new Date(x+'T12:00:00');if(prev&&((d-prev)/86400000)===1)cur++;else cur=1;best=Math.max(best,cur);prev=d});return best}
+function renderAll(){document.getElementById('levelCount').textContent=data.workouts.length+'/30';document.getElementById('levelBar').style.width=Math.min(100,data.workouts.length/30*100)+'%';document.getElementById('fastCount').textContent=data.fasts.filter(x=>x.met).length;document.getElementById('todayWorkout').textContent=data.workouts.includes(today())?'Completed ✓':'Not completed';document.getElementById('todayFast').textContent=data.fasts.some(x=>x.date===today()&&x.met)?'Goal met ✓':'Not completed';document.getElementById('workoutDay').textContent=Math.min(30,data.workouts.length+1);document.getElementById('fastHistory').innerHTML=data.fasts.length?data.fasts.slice().reverse().map(x=>`${x.date}: ${x.hrs} hours (${x.schedule}) ${x.met?'✓ goal met':'— goal not reached'}`).join('<br>'):'No completed fasts yet.';document.getElementById('eatStart').value=data.eatingStart||'';document.getElementById('eatEnd').value=data.eatingEnd||'';document.getElementById('eatingSummary').textContent=data.eatingStart&&data.eatingEnd?`Your planned eating window: ${data.eatingStart}–${data.eatingEnd}`:'';renderBadges();renderCalendar();scheduleChanged()}
+function tick(){if(data.activeFast){let ms=Date.now()-new Date(data.activeFast.start).getTime(),s=Math.max(0,Math.floor(ms/1000)),h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),ss=String(s%60).padStart(2,'0');document.getElementById('fastTimer').textContent=`${h}:${m}:${ss}`;let goal=+data.activeFast.schedule.split(':')[0];document.getElementById('fastStatus').textContent=`Active fast · ${Math.max(0,goal-ms/36e5).toFixed(1)} hours until selected target`;document.getElementById('schedule').value=data.activeFast.schedule;scheduleChanged()}else{document.getElementById('fastTimer').textContent='00:00:00';document.getElementById('fastStatus').textContent='No active fast'}}
+document.getElementById('monthPicker').addEventListener('change',renderCalendar);
+buildRounds();renderAll();tick();setInterval(tick,1000);
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
