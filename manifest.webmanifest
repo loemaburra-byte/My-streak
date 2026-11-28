@@ -2,8 +2,13 @@
   "name": "MY STREAK",
   "short_name": "MY STREAK",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#faf9ff",
   "theme_color": "#6d5bd0",
-  "description": "Personal workout consistency and fasting tracker."
+  "description": "Personal workout consistency and fasting tracker.",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
 }
